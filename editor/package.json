@@ -2,7 +2,7 @@
   "name": "blyx-ocr-review",
   "displayName": "Ocr Review for Blyx",
   "publisher": "RahulChaube",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Route pages below a caller-provided confidence cutoff to human correction before indexing.",
   "license": "MIT",
   "engines": {

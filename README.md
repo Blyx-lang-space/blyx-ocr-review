@@ -1,10 +1,12 @@
 # Ocr Review
 
-![Package logo](vendor/ocr_review/assets/logo.png)
+![Great blue turaco](vendor/ocr_review/assets/logo.png)
 
 Route pages below a caller-provided confidence cutoff to human correction before indexing.
 
-Document production and accessibility · framework · 0.1.1
+Document production and accessibility · framework · 0.1.2
+
+Framework bird: Great blue turaco.
 
 ## Drive the workflow
 
@@ -37,10 +39,10 @@ Run `blyxc native-run main.blyx` to reproduce `expected.txt`. Run `blyxc native-
 ## Try the published project
 
 ```sh
-nest demo ocr_review@0.1.1
+nest demo ocr_review@0.1.2
 blyxc native-run ocr_review-demo/main.blyx
 ```
 
-Install with `nest add ocr_review@0.1.1` and import `vendor::ocr_review::ocr_review`.
+Install with `nest add ocr_review@0.1.2` and import `vendor::ocr_review::ocr_review`.
 
 Maintained by Rahul Chaube. [Blyx](https://www.blyx-lang.space) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Sponsor](https://github.com/sponsors/Rahulchaube1)

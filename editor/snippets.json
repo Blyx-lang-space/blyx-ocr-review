@@ -1,0 +1,27 @@
+{
+  "ocr_review_start": {
+    "prefix": "ocr_review_start",
+    "body": "ocr_review_start()",
+    "description": "Ocr Review \u00b7 Route pages below a caller-provided confidence cutoff to human correction before indexing."
+  },
+  "ocr_review_step": {
+    "prefix": "ocr_review_step",
+    "body": "ocr_review_step(${1:snapshot}, ${2:event}, ${3:value})",
+    "description": "Ocr Review \u00b7 Route pages below a caller-provided confidence cutoff to human correction before indexing."
+  },
+  "ocr_review_command": {
+    "prefix": "ocr_review_command",
+    "body": "ocr_review_command(${1:snapshot})",
+    "description": "Ocr Review \u00b7 Route pages below a caller-provided confidence cutoff to human correction before indexing."
+  },
+  "ocr_review_replay": {
+    "prefix": "ocr_review_replay",
+    "body": "ocr_review_replay(${1:events}, ${2:values})",
+    "description": "Ocr Review \u00b7 Route pages below a caller-provided confidence cutoff to human correction before indexing."
+  },
+  "Import ocr_review": {
+    "prefix": "use_ocr_review",
+    "body": "use vendor::ocr_review::ocr_review;",
+    "description": "Import the installed Ocr Review module"
+  }
+}

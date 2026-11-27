@@ -1,0 +1,5 @@
+set_confidence
+request_correction
+index_text
+read_page
+index_text

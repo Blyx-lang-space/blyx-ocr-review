@@ -8,6 +8,9 @@ Document production and accessibility · framework · 0.1.2
 
 Framework bird: Great blue turaco.
 
+<!-- blyx-repository-traffic -->
+[![GitHub views, clones, stars and forks for blyx-ocr-review](https://raw.githubusercontent.com/Rahulchaube1/blyxxxx/refs/heads/codex/github-traffic/cards/blyx-ocr-review.svg)](https://github.com/Rahulchaube1/blyxxxx/blob/codex/github-traffic/README.md#blyx-ocr-review)
+
 ## Drive the workflow
 
 Start with `ocr_review_start()`. For each event call `ocr_review_step(snapshot, event, value)`, persist the returned snapshot, and dispatch `ocr_review_command(snapshot)` to your application’s adapter. The host owns I/O, event ordering, duplicate detection and durable command delivery. A matching event produces one command. Rejected events retain the phase and saved quantity. An invalid snapshot yields an empty vector.

@@ -1,0 +1,14 @@
+use std::cli;
+use std::text;
+use verification;
+
+fn main() {
+    let failed = ocr_review_verify_install();
+    if failed != 0 {
+        stderr_line("ocr_review: installation check failed");
+        stderr_line(int_text(failed));
+        stderr_line(ocr_review_check_name(failed));
+        process_exit(1);
+    }
+    println!("ocr_review: installation checks passed");
+}

@@ -1,0 +1,57 @@
+// Return zero on success or the one-based number of the first failed installation check.
+use std::cli;
+use ocr_review;
+
+pub fn ocr_review_verify_install() -> i64 {
+    let mut state = ocr_review_start();
+    state = ocr_review_step(state, "cutoff", 85.0);
+    if (ocr_review_command(state)) != "set_confidence" { return 1; }
+    state = ocr_review_step(state, "score", 79.0);
+    if (ocr_review_command(state)) != "request_correction" { return 2; }
+    state = ocr_review_step(state, "corrected", 0.0);
+    if (ocr_review_command(state)) != "index_text" { return 3; }
+    state = ocr_review_step(state, "next", 0.0);
+    if (ocr_review_command(state)) != "read_page" { return 4; }
+    state = ocr_review_step(state, "score", 91.0);
+    if (ocr_review_command(state)) != "index_text" { return 5; }
+    if (len(ocr_review_step([], "bad", 0.0))) != 0 { return 6; }
+    if (ocr_review_command(ocr_review_step(ocr_review_start(), "unrecognized", 0.0))) != "reject" { return 7; }
+    if (len(ocr_review_replay(args_new(), [1]))) != 0 { return 8; }
+    let mut events = args_new();
+    events = args_push(events, "cutoff");
+    events = args_push(events, "score");
+    events = args_push(events, "corrected");
+    events = args_push(events, "next");
+    events = args_push(events, "score");
+    if (ocr_review_command(ocr_review_replay(events, [85, 79, 0, 0, 91]))) != "index_text" { return 9; }
+    let branch_0 = ocr_review_step([0, 0, 0], "cutoff", 0.0);
+    if (at(branch_0, 0) == 1.0 && at(branch_0, 1) == 0.0 && ocr_review_command(branch_0) == "set_confidence") != true { return 10; }
+    let branch_1 = ocr_review_step([1, 0, 0], "score", 0.0);
+    if (at(branch_1, 0) == 2.0 && at(branch_1, 1) == 0.0 && ocr_review_command(branch_1) == "index_text") != true { return 11; }
+    let branch_2 = ocr_review_step([1, 1, 0], "score", 0.0);
+    if (at(branch_2, 0) == 3.0 && at(branch_2, 1) == 1.0 && ocr_review_command(branch_2) == "request_correction") != true { return 12; }
+    let branch_3 = ocr_review_step([3, 0, 0], "corrected", 0.0);
+    if (at(branch_3, 0) == 2.0 && at(branch_3, 1) == 0.0 && ocr_review_command(branch_3) == "index_text") != true { return 13; }
+    let branch_4 = ocr_review_step([2, 0, 0], "next", 0.0);
+    if (at(branch_4, 0) == 1.0 && at(branch_4, 1) == 0.0 && ocr_review_command(branch_4) == "read_page") != true { return 14; }
+    0
+}
+
+// Describe a failing installation check without writing to standard output.
+pub fn ocr_review_check_name(code: i64) -> str {
+    if code == 1 { return "cutoff 85.0: set_confidence"; }
+    if code == 2 { return "score 79.0: request_correction"; }
+    if code == 3 { return "corrected 0.0: index_text"; }
+    if code == 4 { return "next 0.0: read_page"; }
+    if code == 5 { return "score 91.0: index_text"; }
+    if code == 6 { return "len(ocr_review_step([], \"bad\", 0.0))"; }
+    if code == 7 { return "ocr_review_command(ocr_review_step(ocr_review_start(), \"unrecognized\", 0.0))"; }
+    if code == 8 { return "len(ocr_review_replay(args_new(), [1]))"; }
+    if code == 9 { return "ocr_review_command(ocr_review_replay(events, [85, 79, 0, 0, 91]))"; }
+    if code == 10 { return "at(branch_0, 0) == 1.0 && at(branch_0, 1) == 0.0 && ocr_review_command(branch_0) == \"set_confidence\""; }
+    if code == 11 { return "at(branch_1, 0) == 2.0 && at(branch_1, 1) == 0.0 && ocr_review_command(branch_1) == \"index_text\""; }
+    if code == 12 { return "at(branch_2, 0) == 3.0 && at(branch_2, 1) == 1.0 && ocr_review_command(branch_2) == \"request_correction\""; }
+    if code == 13 { return "at(branch_3, 0) == 2.0 && at(branch_3, 1) == 0.0 && ocr_review_command(branch_3) == \"index_text\""; }
+    if code == 14 { return "at(branch_4, 0) == 1.0 && at(branch_4, 1) == 0.0 && ocr_review_command(branch_4) == \"read_page\""; }
+    ""
+}

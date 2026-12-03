@@ -1,0 +1,13 @@
+use std::cli;
+use ocr_review;
+use batch;
+
+fn main() {
+    let first = ocr_review_replay_chunk(ocr_review_start(), args_push(args_push(args_new(), "cutoff"), "unrecognized"), [85.0, 0]);
+    let checkpoint = ocr_review_resume(first);
+    let tail = ocr_review_replay_chunk(checkpoint, args_push(args_push(args_push(args_push(args_new(), "score"), "corrected"), "next"), "score"), [79.0, 0.0, 0.0, 91.0]);
+    println!("Accepted events before retry");
+    println!(at(first, 1));
+    println!(ocr_review_command(checkpoint));
+    println!(ocr_review_command(ocr_review_resume(tail)));
+}
